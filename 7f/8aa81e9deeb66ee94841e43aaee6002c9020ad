@@ -1,0 +1,23 @@
+.mvn/wrapper/maven-wrapper.properties
+  s_3cfbf567d94614::t_7e962a9986e122 1-20
+mvnw
+  s_3cfbf567d94614::t_5c274550de2f3e 1-259
+mvnw.cmd
+  s_3cfbf567d94614::t_33b4093f3b3a32 1-149
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.3",
+  "base_commit_sha": "7f8aa81e9deeb66ee94841e43aaee6002c9020ad",
+  "prompts": {},
+  "sessions": {
+    "s_3cfbf567d94614": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "7ee7d6f1-98b7-4e88-8db7-2140d7f592de",
+        "model": "auto"
+      },
+      "human_author": "GitHub Copilot <copilot@github.com>"
+    }
+  }
+}
