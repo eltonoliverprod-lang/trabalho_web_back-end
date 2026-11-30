@@ -1,0 +1,145 @@
+{
+  "info": {
+    "_postman_id": "8bb7e9f7-7115-4e22-a909-315830e2cc32",
+    "name": "Baozi Store API",
+    "description": "Execute a coleção em ordem: os IDs são gravados após cada criação. As consultas ocorrem antes das exclusões; exclua o pedido antes do cliente e do produto.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "clienteId", "value": "" },
+    { "key": "produtoId", "value": "" },
+    { "key": "pedidoId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1 - Cadastros",
+      "item": [
+        {
+          "name": "POST - Criar cliente",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"EltonSilva5403139\",\n  \"clienteDesde\": \"2026-11-30\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{baseUrl}}/clientes"
+          },
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('Cliente criado (201)', function () { pm.response.to.have.status(201); });",
+                "pm.collectionVariables.set('clienteId', pm.response.json().id);"
+              ]
+            }
+          }]
+        },
+        {
+          "name": "POST - Criar produto",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Baozi Tradicional\",\n  \"preco\": 8.50,\n  \"estoque\": true\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{baseUrl}}/produtos"
+          },
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('Produto criado (201)', function () { pm.response.to.have.status(201); });",
+                "pm.collectionVariables.set('produtoId', pm.response.json().id);"
+              ]
+            }
+          }]
+        },
+        {
+          "name": "POST - Criar pedido",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"clienteId\": {{clienteId}},\n  \"produtoId\": {{produtoId}},\n  \"quantidade\": 4\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{baseUrl}}/pedidos"
+          },
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('Pedido criado (201)', function () { pm.response.to.have.status(201); });",
+                "pm.collectionVariables.set('pedidoId', pm.response.json().id);"
+              ]
+            }
+          }]
+        }
+      ]
+    },
+    {
+      "name": "2 - Consultas",
+      "item": [
+        {
+          "name": "GET - Listar clientes",
+          "request": { "method": "GET", "url": "{{baseUrl}}/clientes" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Listagem de clientes (200)', function () { pm.response.to.have.status(200); });"] } }]
+        },
+        {
+          "name": "GET - Listar produtos",
+          "request": { "method": "GET", "url": "{{baseUrl}}/produtos" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Listagem de produtos (200)', function () { pm.response.to.have.status(200); });"] } }]
+        },
+        {
+          "name": "GET - Listar pedidos",
+          "request": { "method": "GET", "url": "{{baseUrl}}/pedidos" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Listagem de pedidos (200)', function () { pm.response.to.have.status(200); });"] } }]
+        },
+        {
+          "name": "GET - Consultar cliente por ID",
+          "request": { "method": "GET", "url": "{{baseUrl}}/clientes/{{clienteId}}" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Consulta de cliente por ID (200)', function () { pm.response.to.have.status(200); });"] } }]
+        },
+        {
+          "name": "GET - Consultar produto por ID",
+          "request": { "method": "GET", "url": "{{baseUrl}}/produtos/{{produtoId}}" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Consulta de produto por ID (200)', function () { pm.response.to.have.status(200); });"] } }]
+        },
+        {
+          "name": "GET - Consultar pedido por ID",
+          "request": { "method": "GET", "url": "{{baseUrl}}/pedidos/{{pedidoId}}" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Consulta de pedido por ID (200)', function () { pm.response.to.have.status(200); });"] } }]
+        }
+      ]
+    },
+    {
+      "name": "3 - Exclusões",
+      "item": [
+        {
+          "name": "DELETE - Excluir pedido",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/pedidos/{{pedidoId}}" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Pedido excluído (204)', function () { pm.response.to.have.status(204); });"] } }]
+        },
+        {
+          "name": "DELETE - Excluir produto",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/produtos/{{produtoId}}" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Produto excluído (204)', function () { pm.response.to.have.status(204); });"] } }]
+        },
+        {
+          "name": "DELETE - Excluir cliente",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/clientes/{{clienteId}}" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Cliente excluído (204)', function () { pm.response.to.have.status(204); });"] } }]
+        }
+      ]
+    }
+  ]
+}

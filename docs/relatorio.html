@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>API REST — Baozi Store</title>
+  <style>
+    :root { color-scheme: light; }
+    body { font: 11pt/1.5 Arial, sans-serif; color: #20232a; max-width: 900px; margin: 36px auto; padding: 0 28px; }
+    h1, h2 { color: #173b67; }
+    h1 { font-size: 25pt; margin-bottom: 4px; }
+    h2 { font-size: 17pt; border-bottom: 1px solid #d5deea; padding-bottom: 5px; margin-top: 28px; }
+    h3 { color: #25578e; margin-bottom: 5px; }
+    .subtitle { color: #566579; margin-top: 0; }
+    .meta, .note { background: #f1f5fa; padding: 12px 16px; border-left: 4px solid #3976b8; }
+    .note { border-left-color: #d29b1f; }
+    table { border-collapse: collapse; width: 100%; margin: 12px 0 20px; }
+    th, td { border: 1px solid #b9c5d3; padding: 7px 9px; text-align: left; vertical-align: top; }
+    th { background: #edf2f8; }
+    code { font: 9.5pt Consolas, monospace; background: #f1f3f5; padding: 1px 3px; }
+    .page { break-before: page; }
+    .capture { height: 190px; border: 1px dashed #8290a1; background: #fafbfd; margin: 8px 0 20px; display: flex; align-items: center; justify-content: center; text-align: center; color: #687587; padding: 12px; }
+    .diagram { width: 100%; height: auto; border: 1px solid #d5deea; }
+    .footer { margin-top: 36px; border-top: 1px solid #d5deea; padding-top: 8px; color: #667085; font-size: 9pt; }
+    @media print {
+      body { max-width: none; margin: 0; padding: 15mm; font-size: 10pt; }
+      h2 { break-after: avoid; }
+      table, .diagram, .capture { break-inside: avoid; }
+      .capture { height: 150px; }
+    }
+  </style>
+</head>
+<body>
+  <h1>API REST — Baozi Store</h1>
+  <p class="subtitle">Trabalho prático de Desenvolvimento Web Back-End</p>
+  <div class="meta">
+    <strong>Aluno:</strong> EltonSilva5403139<br>
+    <strong>Disciplina:</strong> Desenvolvimento Web Back-End<br>
+    <strong>Tecnologias:</strong> Java 8, Spring Boot 2.7, Spring Data JPA, H2 e Postman
+  </div>
+
+  <h2>1. Estudo de caso</h2>
+  <p>A Baozi Store é uma pequena loja especializada em pão chinês. Para organizar as vendas, foi desenvolvida uma API REST que registra clientes, produtos e pedidos. O cliente <strong>EltonSilva5403139</strong> foi cadastrado em 30 de novembro de 2026. A loja vende o produto <strong>Baozi Tradicional</strong> por <strong>R$ 8,50</strong> a unidade. Em um pedido de exemplo, esse cliente compra <strong>4 unidades</strong> do produto. O sistema relaciona o pedido ao cliente e ao produto, facilitando a consulta e o controle das vendas.</p>
+  <p>Os dados do exemplo acima são os utilizados na coleção Postman que acompanha o projeto. O banco H2 é de desenvolvimento e mantém dados apenas enquanto a aplicação está em execução.</p>
+
+  <h2>2. Diagrama de caso de uso</h2>
+  <p>O ator Usuário da API executa as operações de criação, listagem, consulta por ID e exclusão para cada uma das três entidades.</p>
+  <svg class="diagram" viewBox="0 0 1100 1070" role="img" aria-label="Diagrama UML de caso de uso da API Baozi Store">
+    <rect x="260" y="35" width="810" height="1000" rx="8" fill="#fff" stroke="#334155" stroke-width="2"/>
+    <text x="665" y="68" text-anchor="middle" font-family="Arial" font-size="21" font-weight="bold" fill="#173b67">API REST — Baozi Store</text>
+    <g stroke="#667085" stroke-width="1.2">
+      <line x1="155" y1="500" x2="565" y2="155"/><line x1="155" y1="500" x2="565" y2="225"/><line x1="155" y1="500" x2="565" y2="295"/><line x1="155" y1="500" x2="565" y2="365"/>
+      <line x1="155" y1="500" x2="565" y2="465"/><line x1="155" y1="500" x2="565" y2="535"/><line x1="155" y1="500" x2="565" y2="605"/><line x1="155" y1="500" x2="565" y2="675"/>
+      <line x1="155" y1="500" x2="565" y2="775"/><line x1="155" y1="500" x2="565" y2="845"/><line x1="155" y1="500" x2="565" y2="915"/><line x1="155" y1="500" x2="565" y2="985"/>
+    </g>
+    <g fill="#eaf1f8" stroke="#25578e" stroke-width="1.6" font-family="Arial" font-size="15" text-anchor="middle">
+      <text x="665" y="112" fill="#173b67" stroke="none" font-size="17" font-weight="bold">Cliente</text>
+      <ellipse cx="665" cy="155" rx="150" ry="25"/><text x="665" y="160" fill="#20232a" stroke="none">Cadastrar cliente</text>
+      <ellipse cx="665" cy="225" rx="150" ry="25"/><text x="665" y="230" fill="#20232a" stroke="none">Listar clientes</text>
+      <ellipse cx="665" cy="295" rx="150" ry="25"/><text x="665" y="300" fill="#20232a" stroke="none">Consultar cliente por ID</text>
+      <ellipse cx="665" cy="365" rx="150" ry="25"/><text x="665" y="370" fill="#20232a" stroke="none">Excluir cliente</text>
+      <text x="665" y="422" fill="#173b67" stroke="none" font-size="17" font-weight="bold">Produto</text>
+      <ellipse cx="665" cy="465" rx="150" ry="25"/><text x="665" y="470" fill="#20232a" stroke="none">Cadastrar produto</text>
+      <ellipse cx="665" cy="535" rx="150" ry="25"/><text x="665" y="540" fill="#20232a" stroke="none">Listar produtos</text>
+      <ellipse cx="665" cy="605" rx="150" ry="25"/><text x="665" y="610" fill="#20232a" stroke="none">Consultar produto por ID</text>
+      <ellipse cx="665" cy="675" rx="150" ry="25"/><text x="665" y="680" fill="#20232a" stroke="none">Excluir produto</text>
+      <text x="665" y="732" fill="#173b67" stroke="none" font-size="17" font-weight="bold">Pedido</text>
+      <ellipse cx="665" cy="775" rx="150" ry="25"/><text x="665" y="780" fill="#20232a" stroke="none">Registrar pedido</text>
+      <ellipse cx="665" cy="845" rx="150" ry="25"/><text x="665" y="850" fill="#20232a" stroke="none">Listar pedidos</text>
+      <ellipse cx="665" cy="915" rx="150" ry="25"/><text x="665" y="920" fill="#20232a" stroke="none">Consultar pedido por ID</text>
+      <ellipse cx="665" cy="985" rx="150" ry="25"/><text x="665" y="990" fill="#20232a" stroke="none">Excluir pedido</text>
+    </g>
+    <g stroke="#20232a" stroke-width="3" fill="none" stroke-linecap="round">
+      <circle cx="145" cy="420" r="18"/><line x1="145" y1="438" x2="145" y2="500"/><line x1="108" y1="462" x2="182" y2="462"/><line x1="145" y1="500" x2="112" y2="550"/><line x1="145" y1="500" x2="178" y2="550"/>
+    </g>
+    <text x="145" y="585" text-anchor="middle" font-family="Arial" font-size="15" fill="#20232a">Usuário da API</text>
+  </svg>
+
+  <h2 class="page">3. Especificação da API</h2>
+  <h3>Entidades e campos</h3>
+  <table>
+    <thead><tr><th>Entidade</th><th>Campos</th><th>Observação</th></tr></thead>
+    <tbody>
+      <tr><td>Cliente</td><td><code>id</code> (Long), <code>nome</code> (String), <code>clienteDesde</code> (LocalDate)</td><td>Data no formato ISO, por exemplo <code>2026-11-30</code>.</td></tr>
+      <tr><td>Produto</td><td><code>id</code> (Long), <code>nome</code> (String), <code>preco</code> (BigDecimal), <code>estoque</code> (Boolean)</td><td>Preço maior que zero; estoque indica disponibilidade.</td></tr>
+      <tr><td>Pedido</td><td><code>id</code> (Long), <code>clienteId</code> (Long), <code>produtoId</code> (Long), <code>quantidade</code> (Integer)</td><td>O banco mantém relacionamentos com Cliente e Produto; a API recebe e retorna os IDs.</td></tr>
+    </tbody>
+  </table>
+  <h3>Endpoints</h3>
+  <table>
+    <thead><tr><th>Método</th><th>Rota</th><th>Finalidade</th></tr></thead>
+    <tbody>
+      <tr><td>POST</td><td><code>/clientes</code></td><td>Criar cliente; resposta 201.</td></tr>
+      <tr><td>GET</td><td><code>/clientes</code></td><td>Listar clientes; resposta 200.</td></tr>
+      <tr><td>GET</td><td><code>/clientes/{id}</code></td><td>Consultar cliente; resposta 200 ou 404.</td></tr>
+      <tr><td>DELETE</td><td><code>/clientes/{id}</code></td><td>Excluir cliente; resposta 204 ou 404.</td></tr>
+      <tr><td>POST</td><td><code>/produtos</code></td><td>Criar produto; resposta 201.</td></tr>
+      <tr><td>GET</td><td><code>/produtos</code></td><td>Listar produtos; resposta 200.</td></tr>
+      <tr><td>GET</td><td><code>/produtos/{id}</code></td><td>Consultar produto; resposta 200 ou 404.</td></tr>
+      <tr><td>DELETE</td><td><code>/produtos/{id}</code></td><td>Excluir produto; resposta 204 ou 404.</td></tr>
+      <tr><td>POST</td><td><code>/pedidos</code></td><td>Criar pedido; resposta 201.</td></tr>
+      <tr><td>GET</td><td><code>/pedidos</code></td><td>Listar pedidos; resposta 200.</td></tr>
+      <tr><td>GET</td><td><code>/pedidos/{id}</code></td><td>Consultar pedido; resposta 200 ou 404.</td></tr>
+      <tr><td>DELETE</td><td><code>/pedidos/{id}</code></td><td>Excluir pedido; resposta 204 ou 404.</td></tr>
+      <tr><td>GET</td><td><code>/</code></td><td>Endpoint auxiliar: exibe o status da API e os recursos disponíveis; resposta 200.</td></tr>
+    </tbody>
+  </table>
+  <p>As três entidades são persistidas com Spring Data JPA em banco relacional H2. A aplicação está organizada nos pacotes <code>model</code>, <code>repository</code> e <code>controller</code>, além da classe principal.</p>
+
+  <h2 class="page">4. Testes no Postman</h2>
+  <div class="note"><strong>Importante:</strong> substitua cada quadro abaixo por uma captura real do Postman, mostrando a URL/método, a resposta e os dados do exemplo. Não entregue os quadros vazios. Importe a coleção <code>Baozi-Store.postman_collection.json</code> e execute as requisições na ordem indicada.</div>
+  <h3>Cliente — POST, GET geral, GET por ID e DELETE</h3>
+  <div class="capture">Inserir captura do POST /clientes<br>EltonSilva5403139 · cadastro em 2026-11-30</div>
+  <div class="capture">Inserir captura do GET /clientes (listagem geral)</div>
+  <div class="capture">Inserir captura do GET /clientes/{id} (consulta por ID)</div>
+  <div class="capture">Inserir captura do DELETE /clientes/{id} (execute por último, após excluir o pedido)</div>
+  <h3>Produto — POST, GET geral, GET por ID e DELETE</h3>
+  <div class="capture">Inserir captura do POST /produtos<br>Baozi Tradicional · R$ 8,50 · estoque true</div>
+  <div class="capture">Inserir captura do GET /produtos (listagem geral)</div>
+  <div class="capture">Inserir captura do GET /produtos/{id} (consulta por ID)</div>
+  <div class="capture">Inserir captura do DELETE /produtos/{id} (execute por último, após excluir o pedido)</div>
+  <h3>Pedido — POST, GET geral, GET por ID e DELETE</h3>
+  <div class="capture">Inserir captura do POST /pedidos<br>clienteId do cliente · produtoId do Baozi Tradicional · quantidade 4</div>
+  <div class="capture">Inserir captura do GET /pedidos (listagem geral)</div>
+  <div class="capture">Inserir captura do GET /pedidos/{id} (consulta por ID)</div>
+  <div class="capture">Inserir captura do DELETE /pedidos/{id} (exclua o pedido antes do cliente e do produto)</div>
+
+  <h2 class="page">5. Repositório do projeto</h2>
+  <p>O código-fonte acompanha este relatório. Publique a pasta do projeto em um repositório GitHub e substitua esta linha pelo link público ou compartilhável:</p>
+  <p><strong>Link do repositório:</strong> ______________________________________________</p>
+  <p class="footer">Baozi Store API — relatório acadêmico. Revise os dados de identificação, acrescente todas as capturas reais e preencha o link antes de exportar a versão final em PDF.</p>
+</body>
+</html>
